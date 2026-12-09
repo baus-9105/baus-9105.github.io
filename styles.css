@@ -498,9 +498,17 @@ code,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 1.1rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border);
+}
+
+.diagram-header .mono-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .status-tag {
@@ -508,6 +516,8 @@ code,
   font-size: 0.7rem;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--green-bg);
   color: var(--green);
   border: 1px solid var(--green-border);
