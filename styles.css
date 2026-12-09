@@ -513,6 +513,12 @@ code,
   border: 1px solid var(--green-border);
 }
 
+.status-tag.in-progress {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border-color: var(--blue-border);
+}
+
 .flow-steps {
   display: flex;
   flex-direction: column;

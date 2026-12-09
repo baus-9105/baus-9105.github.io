@@ -123,6 +123,81 @@
         <article class="case-card">
           <div class="case-meta">
             <span class="case-index">CASE STUDY 01</span>
+            <span class="case-domain">Kubernetes SRE &bull; Chaos &amp; Load Testing &bull; Go</span>
+          </div>
+
+          <div class="case-grid">
+            <div class="case-content">
+              <h3>Cloud Resilience Simulator (resilience-sim)</h3>
+              <p class="case-summary">
+                Hybrid Kubernetes SRE lab and interactive architecture visualizer designed to run real load spikes and fault-injection experiments, capture Prometheus telemetry, and replay cluster behavior at zero cloud cost.
+              </p>
+
+              <ul class="case-points">
+                <li>
+                  <strong>Hardened Go Microservices:</strong> Engineered <code>gateway</code> (strict 800ms upstream timeout, pooled HTTP transport) and <code>worker</code> (deterministic CPU load + runtime <code>/fault</code> injection) packaged in ~12 MB non-root Distroless images with graceful <code>/healthz</code> &amp; <code>/readyz</code> draining.
+                </li>
+                <li>
+                  <strong>Autoscaling &amp; Observability Lab:</strong> Built a reproducible 3-node local <code>kind</code> cluster with HPA (50% CPU autoscale from 2 to 5 pods), PodDisruptionBudget, <code>k6</code> 3-stage spike tests, and Prometheus 5s pod auto-discovery.
+                </li>
+                <li>
+                  <strong>GitLab CI &amp; SRE Roadmap:</strong> Automated Go race-detector tests (<code>go test -race</code>) and strict Kubernetes manifest validation (<code>kubeconform</code>) in GitLab CI, expanding toward scripted chaos scenarios and a GitLab Pages telemetry replay UI.
+                </li>
+              </ul>
+
+              <div class="pill-row">
+                <span class="pill">Go</span>
+                <span class="pill">Kubernetes (kind)</span>
+                <span class="pill">Prometheus</span>
+                <span class="pill">k6</span>
+                <span class="pill">Distroless Docker</span>
+                <span class="pill">GitLab CI</span>
+                <span class="pill">HPA &amp; PDB</span>
+              </div>
+
+              <div class="case-actions">
+                <a href="https://gitlab.com/baus-9105/resilience-sim" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                  View Repository on GitLab &nearr;
+                </a>
+                <a href="https://gitlab.com/baus-9105/resilience-sim/-/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                  Architecture &amp; SLO Design &nearr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Clean Architectural Diagram -->
+            <div class="diagram-box" aria-label="Cloud Resilience Simulator Architecture Flow Diagram">
+              <div class="diagram-header">
+                <span class="mono-label">architecture // sre-resilience-lab</span>
+                <span class="status-tag in-progress">In Progress</span>
+              </div>
+              <div class="flow-steps">
+                <div class="flow-node">
+                  <span class="node-tag">01. Load &amp; Fault Injection</span>
+                  <strong>k6 Spike Generator</strong>
+                  <span>3-Stage Traffic Surge &amp; Runtime /fault</span>
+                </div>
+                <div class="flow-connector">&darr; <span>GET /api/order (800ms Timeout)</span></div>
+                <div class="flow-node">
+                  <span class="node-tag">02. Kubernetes Workloads</span>
+                  <strong>gateway &rarr; worker (Go / Distroless)</strong>
+                  <span>HPA (2&ndash;5 Pods @ 50% CPU) + PDB + Probes</span>
+                </div>
+                <div class="flow-connector">&darr; <span>5s Pod Auto-Discovery Scrape</span></div>
+                <div class="flow-node highlight-node">
+                  <span class="node-tag">03. Telemetry &amp; Validation</span>
+                  <strong>Prometheus + GitLab CI</strong>
+                  <span>SLO Metrics, Go Race Tests &amp; kubeconform</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2 -->
+        <article class="case-card">
+          <div class="case-meta">
+            <span class="case-index">CASE STUDY 02</span>
             <span class="case-domain">Kubernetes &bull; GitOps &bull; CI/CD</span>
           </div>
 
@@ -193,10 +268,10 @@
           </div>
         </article>
 
-        <!-- Case Study 2 -->
+        <!-- Case Study 3 -->
         <article class="case-card">
           <div class="case-meta">
-            <span class="case-index">CASE STUDY 02</span>
+            <span class="case-index">CASE STUDY 03</span>
             <span class="case-domain">AWS Serverless &bull; IAM Security &bull; FinOps</span>
           </div>
 
@@ -308,6 +383,7 @@
           <p>Automating build, test, and declarative deployment pipelines with pull-based reconciliation.</p>
           <div class="pill-row">
             <span class="pill">GitHub Actions</span>
+            <span class="pill">GitLab CI</span>
             <span class="pill">Argo CD</span>
             <span class="pill">Jenkins</span>
             <span class="pill">Git</span>
@@ -322,6 +398,7 @@
             <span class="pill">Prometheus</span>
             <span class="pill">Grafana</span>
             <span class="pill">CloudWatch</span>
+            <span class="pill">k6</span>
             <span class="pill">Bash</span>
             <span class="pill">Python</span>
             <span class="pill">Go</span>
