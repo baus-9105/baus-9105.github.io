@@ -123,36 +123,36 @@
         <article class="case-card">
           <div class="case-meta">
             <span class="case-index">CASE STUDY 01</span>
-            <span class="case-domain">Kubernetes SRE &bull; Chaos &amp; Load Testing &bull; Go</span>
+            <span class="case-domain">Kubernetes SRE &bull; Chaos Engineering &bull; Terraform &bull; Go</span>
           </div>
 
           <div class="case-grid">
             <div class="case-content">
               <h3>Cloud Resilience Simulator (resilience-sim)</h3>
               <p class="case-summary">
-                Hybrid Kubernetes SRE lab and interactive architecture visualizer designed to run real load spikes and fault-injection experiments, capture Prometheus telemetry, and replay cluster behavior at zero cloud cost.
+                A hybrid Kubernetes SRE/chaos lab and interactive architecture visualizer built to run real load and failure experiments, capture Prometheus telemetry, and replay cluster resilience at zero cloud cost.
               </p>
 
               <ul class="case-points">
                 <li>
-                  <strong>Hardened Go Microservices:</strong> Engineered <code>gateway</code> (strict 800ms upstream timeout, pooled HTTP transport) and <code>worker</code> (deterministic CPU load + runtime <code>/fault</code> injection) packaged in ~12 MB non-root Distroless images with graceful <code>/healthz</code> &amp; <code>/readyz</code> draining.
+                  <strong>Core Kubernetes SRE Lab (Built):</strong> Running hardened Distroless Go microservices (<code>gateway</code> &amp; <code>worker</code>) on a 3-node <code>kind</code> cluster with HPA autoscaling (50% CPU), PodDisruptionBudget, Prometheus 5s scraping, <code>k6</code> spike tests, and GitLab CI (<code>go test -race</code>, <code>kubeconform</code>).
                 </li>
                 <li>
-                  <strong>Autoscaling &amp; Observability Lab:</strong> Built a reproducible 3-node local <code>kind</code> cluster with HPA (50% CPU autoscale from 2 to 5 pods), PodDisruptionBudget, <code>k6</code> 3-stage spike tests, and Prometheus 5s pod auto-discovery.
+                  <strong>Automated Chaos Scenarios &amp; Telemetry Capture (Next):</strong> Scripted failure experiments (traffic surge, pod kill self-healing, and dependency latency/error faults) paired with a PromQL &amp; Kubernetes event collector exporting JSON traces and incident runbooks.
                 </li>
                 <li>
-                  <strong>GitLab CI &amp; SRE Roadmap:</strong> Automated Go race-detector tests (<code>go test -race</code>) and strict Kubernetes manifest validation (<code>kubeconform</code>) in GitLab CI, expanding toward scripted chaos scenarios and a GitLab Pages telemetry replay UI.
+                  <strong>Interactive Visualizer &amp; AWS Free-Tier IaC (Roadmap):</strong> Two-mode static web simulator on GitLab Pages (zero-cost Replay Mode + Live demo mode), backed by modular AWS Free-Tier Terraform and Trivy DevSecOps scanning in GitLab CI.
                 </li>
               </ul>
 
               <div class="pill-row">
-                <span class="pill">Go</span>
                 <span class="pill">Kubernetes (kind)</span>
+                <span class="pill">Go</span>
                 <span class="pill">Prometheus</span>
                 <span class="pill">k6</span>
-                <span class="pill">Distroless Docker</span>
-                <span class="pill">GitLab CI</span>
-                <span class="pill">HPA &amp; PDB</span>
+                <span class="pill">GitLab CI &amp; Pages</span>
+                <span class="pill">Terraform (AWS)</span>
+                <span class="pill">Trivy</span>
               </div>
 
               <div class="case-actions">
@@ -166,28 +166,28 @@
             </div>
 
             <!-- Clean Architectural Diagram -->
-            <div class="diagram-box" aria-label="Cloud Resilience Simulator Architecture Flow Diagram">
+            <div class="diagram-box" aria-label="Cloud Resilience Simulator Full Architecture Flow">
               <div class="diagram-header">
-                <span class="mono-label">architecture // sre-resilience-lab</span>
-                <span class="status-tag in-progress">In Progress</span>
+                <span class="mono-label">architecture // resilience-sim-roadmap</span>
+                <span class="status-tag in-progress">In Progress (M1/4)</span>
               </div>
               <div class="flow-steps">
                 <div class="flow-node">
-                  <span class="node-tag">01. Load &amp; Fault Injection</span>
-                  <strong>k6 Spike Generator</strong>
-                  <span>3-Stage Traffic Surge &amp; Runtime /fault</span>
+                  <span class="node-tag">01. Real K8s &amp; Chaos Lab (M1&ndash;M2)</span>
+                  <strong>kind + Go Services + k6 &amp; Faults</strong>
+                  <span>HPA Autoscale, Pod Kill &amp; Latency Injection</span>
                 </div>
-                <div class="flow-connector">&darr; <span>GET /api/order (800ms Timeout)</span></div>
+                <div class="flow-connector">&darr; <span>Prometheus + K8s Event Collector (JSON)</span></div>
                 <div class="flow-node">
-                  <span class="node-tag">02. Kubernetes Workloads</span>
-                  <strong>gateway &rarr; worker (Go / Distroless)</strong>
-                  <span>HPA (2&ndash;5 Pods @ 50% CPU) + PDB + Probes</span>
+                  <span class="node-tag">02. Interactive Visualizer (M3)</span>
+                  <strong>GitLab Pages Simulator ($0 Hosting)</strong>
+                  <span>Animated Topology Replay + Incident Runbooks</span>
                 </div>
-                <div class="flow-connector">&darr; <span>5s Pod Auto-Discovery Scrape</span></div>
+                <div class="flow-connector">&darr; <span>GitLab CI (Go Tests, kubeconform, Trivy)</span></div>
                 <div class="flow-node highlight-node">
-                  <span class="node-tag">03. Telemetry &amp; Validation</span>
-                  <strong>Prometheus + GitLab CI</strong>
-                  <span>SLO Metrics, Go Race Tests &amp; kubeconform</span>
+                  <span class="node-tag">03. Ephemeral Cloud IaC (M4)</span>
+                  <strong>AWS Free-Tier Terraform Modules</strong>
+                  <span>Spin Up for Live Demos &rarr; Destroy at $0 Cost</span>
                 </div>
               </div>
             </div>
