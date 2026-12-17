@@ -135,27 +135,30 @@
 
               <ul class="case-points">
                 <li>
-                  <strong>Core Kubernetes SRE Lab (Built):</strong> Running hardened Distroless Go microservices (<code>gateway</code> &amp; <code>worker</code>) on a 3-node <code>kind</code> cluster with HPA autoscaling (50% CPU), PodDisruptionBudget, Prometheus 5s scraping, <code>k6</code> spike tests, and GitLab CI (<code>go test -race</code>, <code>kubeconform</code>).
+                  <strong>Kubernetes SRE Lab:</strong> Running hardened Distroless Go microservices (<code>gateway</code> &amp; <code>worker</code>) on a 3-node <code>kind</code> cluster with HPA autoscaling (50% CPU), PodDisruptionBudget, Prometheus 5s scraping, and <code>k6</code> load profiles (<code>spike</code> &amp; <code>steady</code>).
                 </li>
                 <li>
-                  <strong>Automated Chaos Scenarios &amp; Telemetry Capture (Next):</strong> Scripted failure experiments (traffic surge, pod kill self-healing, and dependency latency/error faults) paired with a PromQL &amp; Kubernetes event collector exporting JSON traces and incident runbooks.
+                  <strong>Automated Chaos &amp; Telemetry Pipeline:</strong> Built 3 scripted failure scenarios (<code>traffic-surge</code>, <code>pod-kill</code>, <code>latency-fault</code>), a unit-tested Python PromQL &amp; Kubernetes event collector, and matching SRE incident runbooks.
                 </li>
                 <li>
-                  <strong>Interactive Visualizer &amp; AWS Free-Tier IaC (Roadmap):</strong> Two-mode static web simulator on GitLab Pages (zero-cost Replay Mode + Live demo mode), backed by modular AWS Free-Tier Terraform and Trivy DevSecOps scanning in GitLab CI.
+                  <strong>Live GitLab Pages Visualizer &amp; CI/CD:</strong> Deployed an interactive web simulator (Replay Mode using real captured JSON traces + Live Mode) via GitLab CI (<code>go test -race</code>, Python tests, <code>kubeconform -strict</code>), with AWS Free-Tier Terraform &amp; Trivy scanning next on the roadmap.
                 </li>
               </ul>
 
               <div class="pill-row">
                 <span class="pill">Kubernetes (kind)</span>
                 <span class="pill">Go</span>
+                <span class="pill">Python</span>
                 <span class="pill">Prometheus</span>
                 <span class="pill">k6</span>
                 <span class="pill">GitLab CI &amp; Pages</span>
                 <span class="pill">Terraform (AWS)</span>
-                <span class="pill">Trivy</span>
               </div>
 
               <div class="case-actions">
+                <a href="https://baus-9105.gitlab.io/resilience-sim/" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                  Launch Live Simulator &nearr;
+                </a>
                 <a href="https://gitlab.com/baus-9105/resilience-sim" target="_blank" rel="noopener noreferrer" class="link-arrow">
                   View Repository on GitLab &nearr;
                 </a>
@@ -169,7 +172,7 @@
             <div class="diagram-box" aria-label="Cloud Resilience Simulator Full Architecture Flow">
               <div class="diagram-header">
                 <span class="mono-label">architecture // resilience-sim</span>
-                <span class="status-tag in-progress">In Progress</span>
+                <span class="status-tag">Live Demo</span>
               </div>
               <div class="flow-steps">
                 <div class="flow-node">
